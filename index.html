@@ -14,7 +14,7 @@
   }
   #wrap{
     position:fixed; inset:0;
-    display:flex; align-items:center; justify-content:center;
+    display:flex; align-items:flex-start; justify-content:center;
   }
   canvas{
     background:#000;
@@ -99,7 +99,7 @@
   // ---------- レスポンシブ: 固定論理解像度(DW,DH)をdevicePixelRatio込みで描画し、CSSサイズだけ画面に合わせて縮小 ----------
   function resize(){
     const availW = window.innerWidth, availH = window.innerHeight;
-    const scale = Math.min(availW/DW, availH/DH);
+    const scale = Math.max(availW/DW, availH/DH); // 2026-12-13: 画面いっぱいに表示(左右の帯を解消)。はみ出た分は下側に逃がす(#wrapをflex-startに変更済み)のでヘッダー(TIME/残り/CLEAR)は保護される
     const cssW = DW*scale, cssH = DH*scale;
     canvas.style.width = cssW+'px';
     canvas.style.height = cssH+'px';
